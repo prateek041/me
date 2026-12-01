@@ -11,4 +11,4 @@ This was a technical challenge that required really well planned software archit
 
 When thinking of the interface, things are pretty straightforward, we have to know what are we sending and we have to think properly how we are sending it. Then on the receive end, we have the other side of the same problem. But before we even begin with even writing the interface, we have to think in terms of what does our software do? what kind of communication does it want? does it want receipts of messages going between any two sub-systems? will there be retries? who does the job of handling each message who does the book-keeping? What format we will be using to format the data moving between the systems? and so many more things. So let's try to understand our system that we are building in the first place.
 
-There are three sub-systems really when we think about
+There are three sub-systems really when we think about components of karya, the client, the core and the sandbox, our protocol is used to connect any of these systems together.
