@@ -54,4 +54,6 @@ Now, let's compare the existing protocol that help us in defining our message fo
 
 - REST: This fails because it is closely tied to HTTP and defines the role of the system itself, what is a client and what is a server whereas in our system, any of the sub-system can work as a client and a server at any moment.
 - gRPC: This is good for our two-way communication but not as Peer. It fixes who is the client and who is the server during the connection, so for the other way around, a new connection would have to be opened. We don't want that, we want a symmetric connection. There is also extra over-head that comes with using gRPC, it is trying us to HTTP again, but for many instances we don't need HTTP as a message carrier, there are more efficient ways, like in-memory communication or stdio. We don't want bloat really, we have to own as much as we can. We also don't really need the complexity of gRPC as well, our protocol can grow organically on its own.
-- WebSockets: These are going to be used for our
+- WebSockets: We are going to use web-sockets when we want to send messages over the internet, when the client and the karya core is not running on the same machine. But this doesn't help us define a message format.
+
+After searching for solutions and also reading Codex's code base, i got to know about JSON-RPC, which is the perfect
