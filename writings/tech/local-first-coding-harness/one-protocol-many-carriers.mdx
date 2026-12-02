@@ -53,4 +53,4 @@ We are going to stack Protocols here, because that is what the system requires.
 Now, let's compare the existing protocol that help us in defining our message format.
 
 - REST: This fails because it is closely tied to HTTP and defines the role of the system itself, what is a client and what is a server whereas in our system, any of the sub-system can work as a client and a server at any moment.
-- gRPC: This is good for our two-way communication but not as Peer. It fixes who is the client and who is the server during the connection, so for the other way around, a new connection would have to be opened. We don't want that, we want a symmetric
+- gRPC: This is good for our two-way communication but not as Peer. It fixes who is the client and who is the server during the connection, so for the other way around, a new connection would have to be opened. We don't want that, we want a symmetric connection. There is also extra over-head that comes with using gRPC
