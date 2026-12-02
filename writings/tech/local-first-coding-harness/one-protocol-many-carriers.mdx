@@ -60,3 +60,11 @@ After searching for solutions and also reading Codex's code base, i got to know 
 
 - Same connection can be used to send message from one sub-system to another.
 - Request -> Response Cycles for messages that needs book-keeping and Notifications for one-off messages (event streams).
+- It takes away the burden of thinking through a protocol spec, instead we can use it directly and morph it to our use-case.
+- Extremely lightweight. A sub-system can make requests to the other like calling a function, pass the name and the parameters that are required for it.
+
+This solved our problem of message formatting and defining the protocol in which the two systems would talk. The next thing we have to deal with is the carriers side of things.
+
+## Carriers
+
+We have completely de-coupled the carriers from our App protocol. Because we want to separate the concern there, our App protocol defines how the karya clients and kayra server communicate with each other, the carriers are a layer deeper, they are the ones that are actually carrying the messages between the two systems. So in a way, we are stacking
