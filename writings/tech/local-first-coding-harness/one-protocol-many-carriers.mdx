@@ -20,4 +20,13 @@ So, the main goal that we were headed towards was a single core experience drive
 
 Now, let's look at the system that we have here, starting with the protocol to be followed:
 - Both sides of the system should be able to send messages to each other. This is because the client can drive the core (sending a message to the core and asking for AI response), and the core can drive the client too (AI model asking a question and expecting a reply). So yes, it becomes two way.
-- Book-keeping, In our system we have two types of interactions between the two sub-systems, one that needs to have a receipt, where the client asking for something wants it, and waits async to get the response of it. Then there are things that are event streams that the client doesn't really do book-keeping of, because there is no point in doing that book-keeping, it would be too much load and the client already doesn't know the size of data
+- Book-keeping, In our system we have two types of interactions between the two sub-systems, one that needs to have a receipt, where the client asking for something wants it, and waits async to get the response of it. Then there are things that are event streams that the client doesn't really do book-keeping of, because there is no point in doing that book-keeping, it would be too much load and the client already doesn't know the size of data that will be sent to it anyways.
+
+This tells us that we need a web-socket type implementation but a bit better as in not that heavy? karya is not a websocket thats why.
+
+## Format
+
+The format of the data being moved between the client and the server has to signify many things, first off, the request itself, what does the client want, and the other part is the data that is required for that specific request. So we can take inspiration from RPC type protocols, where a client calls a server in a way as if it is calling a function, the server has a set of capabilities that it offers, and the client initiates one of them, with the arguments that are needed for that specific functionality.
+
+so it must have request and the parameters that are in it.
+{The questions that i have is, why HTTP is not like that? I know that JSON-RPC that we are using is different from HTTP, but i do not understand how really, i really need to wrap my head around it.
