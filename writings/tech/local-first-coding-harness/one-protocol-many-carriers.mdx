@@ -11,4 +11,13 @@ This was a technical challenge that required really well planned software archit
 
 When thinking of the interface, things are pretty straightforward, we have to know what are we sending and we have to think properly how we are sending it. Then on the receive end, we have the other side of the same problem. But before we even begin with even writing the interface, we have to think in terms of what does our software do? what kind of communication does it want? does it want receipts of messages going between any two sub-systems? will there be retries? who does the job of handling each message who does the book-keeping? What format we will be using to format the data moving between the systems? and so many more things. So let's try to understand our system that we are building in the first place.
 
-There are three sub-systems really when we think about components of karya, the client, the core and the sandbox and we have to implement our software that any of these two systems can talk to each other relying on a protocol rather than a specific implementation. In this article, we are going to talk about
+There are three sub-systems really when we think about components of karya, the client, the core and the sandbox and we have to implement our software that any of these two systems can talk to each other relying on a protocol rather than a specific implementation. In this article, we are going to talk about only the layer between the client and the karya core.
+
+So, the main goal that we were headed towards was a single core experience driven by multiple clients, as many as the user wants really. And we had to define the system, specifically two things.
+- The format of the data to be moved between the two system.
+- The protocol to be followed.
+- Same protocol having multiple implementations for different carriers.
+
+Now, let's look at the system that we have here, starting with the protocol to be followed:
+- Both sides of the system should be able to send messages to each other. This is because the client can drive the core (sending a message to the core and asking for AI response), and the core can drive the client too (AI model asking a question and expecting a reply). So yes, it becomes two way.
+- Book-keeping, In our system we have two types of interactions between the two sub-systems, one that needs to have a receipt, where the client asking for something wants it, and waits async to get the response of it. Then there are things that are event streams that the client doesn't really do book-keeping of, because there is no point in doing that book-keeping, it would be too much load and the client already doesn't know the size of data
