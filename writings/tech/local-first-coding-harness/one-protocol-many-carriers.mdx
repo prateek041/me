@@ -37,4 +37,4 @@ The questions that i have is, why HTTP is not like that? I know that JSON-RPC th
 The thing that matters in the moment is describing the system requirements so we can check with different possible solutions and eliminate till we get to the thing that suits us. Here is what our system requires.
 - Either side can work as a client i.e. either side can send a request. For example: the Clients like the TUI can send user message to the core as a direct user request, but the core can also send a Model request to the TUI (now acting as a client itself) asking questions, approvals etc.
 - There are two kinds of messages in the system, one that needs the book-keeping, a response related to a request. The other kind that do not need anything like that, any of the two components can work as a client and send something without waiting for a response.
-- Many request response cycles can be in flight at a moment,
+- Many request response cycles can be in flight at a moment. Our karya harness can be used to run agents in parallel, working on same or different tasks, so this requirement makes sure that our harness doesn't just work on one thing at a time, like parallel sessions.
