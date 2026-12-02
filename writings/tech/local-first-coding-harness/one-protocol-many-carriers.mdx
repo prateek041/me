@@ -73,4 +73,6 @@ Things get simple this way, as we can now think of the system as "where is what 
 
 - Karya client and Karya core all run together in a single process. We can use in-memory communication. Using channels, the Go-runtime gives us a way to enable any two (what should i call it? go-routine? would be a bad place for this really here right?)
 - Both sub-systems run on the same machine but different processes. We can use the stdio for this, extremely fast really. Both processes pass messages to each other separated by a line break, the pipes carry the message and the App protocol is the one that reads line by line from the pipe and converts that into a message. In-fact can rely on the internet stack as well, if the user wants to use web interface as a client while running karya locally. something like websocket over localhost. But the pipe implementation is the fastest and natural positives of in-built back-pressure helps.
-- Both sub-systems running on different machines.
+- Both sub-systems running on different machines. We can use any of the protocols that rely on the web stack, we felt like websocket is the right pick here (is it? i am not sure).
+
+With the combination of these two separate systems, we have a protocol that has many carriers and enables the two systems to run de-coupled completely from each other.
