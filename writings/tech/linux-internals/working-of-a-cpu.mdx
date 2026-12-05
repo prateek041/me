@@ -38,3 +38,22 @@ All in all, here are the things that are defined in the ISA spec:
 There are many layers to what an ISA can do, but we are not discussing that in this specific section, instead we are going to just have an overview of it.
 
 There are a few components that are important to understand. First thing first, there is this ISA thing that we are talking about, that defines things like what registers a CPU has and what is their purpose. Just for the sake of understanding, we are going to pick the example of x86-64 ISA as in what kind of registers it holds.
+
+| Kind | Registers | Size | What they're for |
+|---|---|---|---|
+| General-purpose | RAX, RBX, RCX, RDX, RSI, RDI, RBP, RSP, R8–R15 | 64-bit (with 32/16/8-bit parts like EAX, AX, AL) | Data, addresses, counters. RSP is the stack pointer and RBP often the frame pointer |
+| Instruction pointer | RIP | 64-bit | Address of the next instruction |
+| Flags | RFLAGS | 64-bit | Results of the last operation (zero, carry, sign, overflow) and control bits like interrupt-enable |
+| Segment | CS, DS, SS, ES, FS, GS | 16-bit (plus hidden base and limit) | Mostly legacy. CS holds the privilege level, FS/GS point to thread-local and per-CPU data |
+| x87 floating-point | ST0–ST7, plus control, status and tag words | 80-bit | Old-style floating-point math |
+| MMX | MM0–MM7 | 64-bit (share space with ST0–ST7) | Old integer vector math |
+| SSE vector | XMM0–XMM15 (XMM0–31 with AVX-512), MXCSR | 128-bit | Floats and vector math (modern code uses these for floats) |
+| AVX vector | YMM0–YMM15 (YMM0–31 with AVX-512) | 256-bit | Wider vector math |
+| AVX-512 vector | ZMM0–ZMM31 | 512-bit | Widest vector math |
+| AVX-512 mask | k0–k7 | 64-bit | Choose which vector lanes an instruction affects |
+| AMX tile | TMM0–TMM7, TILECFG | about 1 KB each | Matrix math for AI (newer Intel only) |
+| Control | CR0, CR2, CR3, CR4, CR8, XCR0 | 64-bit | CPU modes and paging. CR3 points to the page table, CR2 holds the address that caused a page fault |
+| Debug | DR0–DR3, DR6, DR7 | 64-bit | Hardware breakpoints (addresses, status, control) |
+| Descriptor table | GDTR, IDTR, LDTR, TR | base + limit | Point to the segment table, the interrupt table, and the task state |
+| Model-specific (MSRs) | Hundreds, e.g. EFER, LSTAR, FS_BASE, GS_BASE, TSC, APIC_BASE, performance counters | 64-bit | Configuration: 64-bit mode enable, syscall entry address, timestamp counter, profiling |
+| Shadow stack (CET) | SSP | 64-bit | Protects return addresses from attacks (newer chips) |
