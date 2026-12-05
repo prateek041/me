@@ -53,9 +53,10 @@ There are many layers to what an ISA can do, but we are not discussing that in t
 The reason why I gave an understanding of the instruction types because there are types, registers in the system, and their types are defined by the kind of instructions that use them. So let's take a look at the registers now.
 
 There are several *kinds* of registers defined in that RSA, here we are defining the types, you can see the entire table below to know a bit more about them.
+
 - General Purpose: These are the registers that are used by ordinary type instructions i.e. Data Movement, Arithmetic, Logic and Comparison. That is what makes them general purpose registers.
 - Instruction Pointer: This register holds the next instruction that will be executed.
-- Flags
+- Flags: They are CPU status boards, they record what happened in the last operation so later instructions can make decisions from it. Some of them also alter the behavior of the compute unit. A worked 
 - Segment
 - Floating Point
 - MMX
