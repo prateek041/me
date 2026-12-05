@@ -50,6 +50,7 @@ There are many layers to what an ISA can do, but we are not discussing that in t
 | Atomic / synchronization | LOCK prefix, CMPXCHG, XADD, MFENCE | Safe updates and memory ordering across cores |
 | System / privileged | SYSCALL, SYSRET, HLT, IRETQ, MOV CR3, WRMSR, INT | OS control: system calls, interrupts, paging, halting (most need kernel mode) |
 
+The reason why I gave an understanding of the instruction types because 
 
 There are a few components that are important to understand. First thing first, there is this ISA thing that we are talking about, that defines things like what registers a CPU has and what is their purpose. Just for the sake of understanding, we are going to pick the example of x86-64 ISA as in what kind of registers it holds.
 
