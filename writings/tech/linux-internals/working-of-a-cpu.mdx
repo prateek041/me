@@ -35,10 +35,20 @@ All in all, here are the things that are defined in the ISA spec:
 - Interrupts and exceptions
 - The interface to I/O devices and virtual memory
 
-There are many layers to what an ISA can do, but we are not discussing that in this specific section, instead we are going to just have an overview of it.
+There are many layers to what an ISA can do, but we are not discussing that in this specific section, instead we are going to just have an overview of it. Just for the understanding, we are going to take x86-64 ISA spec as a reference to understand what is where. Starting with the instructions, here are the types of instructions that are defined in the spec.
 
-One thing that we have a mental model of is there are different types of instructions, practically the following:
-
+| Kind | Example instructions | What they do |
+|---|---|---|
+| Data movement | MOV, LEA, MOVZX, XCHG | Copy data between registers and memory, or compute an address |
+| Arithmetic | ADD, SUB, MUL, IMUL, DIV, INC, DEC, NEG | Integer math |
+| Logic / bitwise | AND, OR, XOR, NOT, SHL, SHR, ROL | Bit operations and shifts |
+| Comparison | CMP, TEST | Set flags without storing a result, used before jumps |
+| Control flow | JMP, JE/JNE, JG/JL, CALL, RET, LOOP | Change which instruction runs next |
+| Stack | PUSH, POP | Put a value on the stack or take one off, through RSP |
+| Floating-point & vector | ADDSS, MULSD, VADDPS, VMULPD | Float math, and SIMD math on XMM/YMM/ZMM |
+| String | MOVS, CMPS, STOS, LODS (with REP) | Copy, compare or fill blocks of bytes |
+| Atomic / synchronization | LOCK prefix, CMPXCHG, XADD, MFENCE | Safe updates and memory ordering across cores |
+| System / privileged | SYSCALL, SYSRET, HLT, IRETQ, MOV CR3, WRMSR, INT | OS control: system calls, interrupts, paging, halting (most need kernel mode) |
 
 
 There are a few components that are important to understand. First thing first, there is this ISA thing that we are talking about, that defines things like what registers a CPU has and what is their purpose. Just for the sake of understanding, we are going to pick the example of x86-64 ISA as in what kind of registers it holds.
