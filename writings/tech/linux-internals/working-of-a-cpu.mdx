@@ -19,9 +19,11 @@ This is what i got to understand from the above thing you shared with the compon
 
 There are a few registers. that have their specific purpose, that purpose is defined in the ISA and the CPU implementer is the one that hardcodes those things in their design that gets physically connected and actionable using literal logic circuits and gates.
 
+---
+
 Here is a quick recap though, So, when it comes to making a CPU, there are the following steps involved.
 
-1. Working on the CPU working Spec:
+## Working on the CPU working Spec:
 There are many things when it comes to deciding the spec. This spec is literally about the CPU, how it would look, what components it would have, what instructions it would understand etc. These specs in general define the working of a single compute unit (single core). Whereas the CPU manufacturers tend to use these specs to implement CPU chips with multiple compute units, which is what they advertise as their multi-core CPUs.
 
 All in all, here are the things that are defined in the ISA spec:
@@ -55,23 +57,45 @@ The reason why I gave an understanding of the instruction types because there ar
 There are several *kinds* of registers defined in that RSA, here we are defining the types, you can see the entire table below to know a bit more about them.
 
 - General Purpose: These are the registers that are used by ordinary type instructions i.e. Data Movement, Arithmetic, Logic and Comparison. That is what makes them general purpose registers.
-- Instruction Pointer: This register holds the next instruction that will be executed.
-- Flags: They are CPU status boards, they record what happened in the last operation so later instructions can make decisions from it. Some of them also alter the behavior of the compute unit. A worked 
-- Segment
-- Floating Point
-- MMX
-- SSE vector
-- AVX vectors and it's helper registers
-- AMX tile
-- Control
-- Debug
-- descriptor table
-- Model specific
-- Shadow stack
+- Instruction Pointer: This register holds the address of the next instruction that will be executed.
+- Flags: They are CPU status boards, they record what happened in the last operation so later instructions can make decisions from it. Some of them also alter the behavior of the compute unit.
 
-We don't really have to get too deep into them to understand, since we are not talking about understanding the ISA spec for x86 systems, we are trying to understand what is in it, to read deeper, read this article [ISA](./ISA).
+<Callout type="tip" title="An example to drive it home">
+Think of this simple C code.
+```c title="compare.c"
+if (a == b) {
+    x = 1;
+}
+printf("done\n");
+```
 
+It says, "if a and b are equal, assign 1 to the variable x". When compiled, it would something like this in assembly.
 
+```assembly
+CMP RAX, RBX      ; compare a and b
+JNE skip          ; if not equal, jump past the assignment
+MOV RCX, 1        ; x = 1
+skip:
+```
+
+How this plays out:
+1. `CMP` subtracts the values in the RBX and RAX registers internally and throws the result away, doesn't store the result of it, just a `fact` about it. If the result of the subtraction is 0 (that logically means they are equal), the zero flag (one of the flag-kind registers), is set to 1 (true), otherwise 0 (false).
+2. `JNE` (which means "Jump if not equal") reads that zero flag, if it is set to false (0), it jumps the function body and instead runs the print statement. The way it does it is quite straightforward. In the assembly code above "skip" is the reference to the address of the "printf..." statement and the compiler does it automatically when converting your C into assembly.
+3. In our case, the zero flag is 1, so JNE instruction does nothing, it just moves to the next instruction, which is the assignment.
+</Callout>
+- Segment: Leftovers from older CPUs that used them to divide memory into sections [read Tale of a function call in case you are interested to know more.](). Today they're mostly idle, apart from a few small jobs like helping the CPU know whether it's running normal programs or the operating system itself.
+- Floating Point: An older set of registers for math on decimal numbers (like 3.14), they are still there so old programs keep working, but modern programs use the newer vector registers below instead.
+- MMX: Another old set that let the CPU do the same math on several small numbers in one go, long since replaced by the newer sets below.
+- SSE vector: Bigger registers that hold several numbers side by side so one instruction can work on all of them at once. These also handle everyday decimal math today.
+- AVX vectors and it's helper registers: Even bigger versions of the SSE registers that fit more numbers side by side, plus small helper registers that pick which of those numbers an instruction should touch.
+- AMX tile: Very large registers that hold whole grids of numbers, built to speed up AI workloads on newer Intel chips.
+- Control: Switches that turn major CPU features on or off and tell the CPU how memory is organized. Only the operating system can change them.
+- Debug: Registers a debugger uses to tell the CPU "pause the program when it reaches or touches this spot."
+- Descriptor table: Registers that tell the CPU where to find important lookup tables in memory, such as the list of what to run when something unexpected happens.
+- Model specific: Hundreds of settings and counters for fine-tuning a particular CPU, which ones exist can differ from one chip model to another.
+- Shadow stack: A security feature that keeps a protected backup of where each function should return to, so attackers can't trick a program into jumping somewhere else. (Super cool right??).
+
+Now, we don't have to get too deep into understanding the registers at this point, because we have to understand the abstraction first and then `deconstruct` from there, below you will find a list of registers, their kinds, size and their uses, they are for x86-64 systems, you don't have to understand anything that you don't already, if you want to dig deeper into them, you should read [ISA]().
 
 | Kind | Registers | Size | What they're for |
 |---|---|---|---|
@@ -91,3 +115,7 @@ We don't really have to get too deep into them to understand, since we are not t
 | Descriptor table | GDTR, IDTR, LDTR, TR | base + limit | Point to the segment table, the interrupt table, and the task state |
 | Model-specific (MSRs) | Hundreds, e.g. EFER, LSTAR, FS_BASE, GS_BASE, TSC, APIC_BASE, performance counters | 64-bit | Configuration: 64-bit mode enable, syscall entry address, timestamp counter, profiling |
 | Shadow stack (CET) | SSP | 64-bit | Protects return addresses from attacks (newer chips) |
+
+So, getting back to the point, there is a spec that defines the working of a CPU, it's rules, instructions, it's binary representation and so on, this is called the ISA spec, you can create your own (although none of the existing software would work on it right away), or you can adopt one of the big ones, the x86, ARM, RISC-V etc.
+
+Once the CPU spec is defined, the next step is
