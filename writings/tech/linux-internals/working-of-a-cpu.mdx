@@ -37,7 +37,31 @@ All in all, here are the things that are defined in the ISA spec:
 
 There are many layers to what an ISA can do, but we are not discussing that in this specific section, instead we are going to just have an overview of it.
 
+One thing that we have a mental model of is there are different types of instructions, practically the following:
+
+
+
 There are a few components that are important to understand. First thing first, there is this ISA thing that we are talking about, that defines things like what registers a CPU has and what is their purpose. Just for the sake of understanding, we are going to pick the example of x86-64 ISA as in what kind of registers it holds.
+
+There are several *kinds* of registers defined in that RSA.
+- General Purpose
+- Instruction Pointer
+- Flags
+- Segment
+- Floating Point
+- MMX
+- SSE vector
+- AVX vectors and it's helper registers
+- AMX tile
+- Control
+- Debug
+- descriptor table
+- Model specific
+- Shadow stack
+
+We don't really have to get too deep into them to understand, since we are not talking about understanding the ISA spec for x86 systems, we are trying to understand what is in it, to read deeper, read this article [ISA](./ISA).
+
+
 
 | Kind | Registers | Size | What they're for |
 |---|---|---|---|
