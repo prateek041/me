@@ -22,7 +22,7 @@ There are a few registers. that have their specific purpose, that purpose is def
 Here is a quick recap though, So, when it comes to making a CPU, there are the following steps involved.
 
 1. Working on the CPU working Spec:
-There are many things when it comes to deciding the spec. This spec is literally about the CPU, how it would look, what components it would have, what instructions it would understand etc.
+There are many things when it comes to deciding the spec. This spec is literally about the CPU, how it would look, what components it would have, what instructions it would understand etc. These specs in general define the working of a single compute unit (single core). Whereas the CPU manufacturers tend to use these specs to implement CPU chips with multiple compute units, which is what they advertise as their multi-core CPUs.
 
 All in all, here are the things that are defined in the ISA spec:
 - Instructions (what the CPU can do)
@@ -50,13 +50,11 @@ There are many layers to what an ISA can do, but we are not discussing that in t
 | Atomic / synchronization | LOCK prefix, CMPXCHG, XADD, MFENCE | Safe updates and memory ordering across cores |
 | System / privileged | SYSCALL, SYSRET, HLT, IRETQ, MOV CR3, WRMSR, INT | OS control: system calls, interrupts, paging, halting (most need kernel mode) |
 
-The reason why I gave an understanding of the instruction types because there are types, 
+The reason why I gave an understanding of the instruction types because there are types, registers in the system, and their types are defined by the kind of instructions that use them. So let's take a look at the registers now.
 
-There are a few components that are important to understand. First thing first, there is this ISA thing that we are talking about, that defines things like what registers a CPU has and what is their purpose. Just for the sake of understanding, we are going to pick the example of x86-64 ISA as in what kind of registers it holds.
-
-There are several *kinds* of registers defined in that RSA.
-- General Purpose
-- Instruction Pointer
+There are several *kinds* of registers defined in that RSA, here we are defining the types, you can see the entire table below to know a bit more about them.
+- General Purpose: These are the registers that are used by ordinary type instructions i.e. Data Movement, Arithmetic, Logic and Comparison. That is what makes them general purpose registers.
+- Instruction Pointer: This register holds the next instruction that will be executed.
 - Flags
 - Segment
 - Floating Point
