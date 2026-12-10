@@ -3,4 +3,71 @@ title: Part 1
 date: '2026-12-10'
 draft: true
 ---
-Start writing here.
+```javascript
+class PromiseUS {
+  constructor(executor) {
+    this.state = "pending"
+    this.value = undefined
+    this.waiting = []
+
+    const settle = (state, value) => {
+      if (this.state !== "pending") return
+      this.state = state
+      this.value = value
+      this.waiting.forEach(cb => cb())
+    }
+
+    const resolve = value => {
+      if (value instanceof PromiseUS) value.then(resolve, reject)
+      else settle("fulfilled", value)
+    }
+    const reject = err => settle("rejected", err)
+
+    try {
+      executor(resolve, reject)
+    } catch (err) {
+      reject(err)
+    }
+  }
+
+  then(onFulfilled, onRejected) {
+    return new PromiseUS((resolve, reject) => {
+      const run = () => queueMicrotask(() => {
+        const handler = this.state === "fulfilled" ? onFulfilled : onRejected
+        if (!handler) {
+          this.state === "fulfilled" ? resolve(this.value) : reject(this.value)
+          return
+        }
+        try {
+          resolve(handler(this.value))
+        } catch (err) {
+          reject(err)
+        }
+      })
+
+      if (this.state === "pending") this.waiting.push(run)
+      else run()
+    })
+  }
+
+  catch(onRejected) {
+    return this.then(undefined, onRejected)
+  }
+}
+```
+
+so here is a brain dump. a promise has state and internal method to update that state. that is the first layer, the second layer is about starting the current "logic". the third layer is what to do if we want to chain stuff.
+
+First layer is pretty clear, the state is internal, marking the current promise as "still on-going" or "done" done can be success and failure both, therefore the internal method which is "settle" is needed. The person that writes the logic (executor) gets these two extra internal methods as argument, the point is, the person creating the promise is also responsible for deciding what to say promise is "good done" or "bad done", so they have to pass that logic in the executor itself.
+
+So summary, first layer works with promises having the state, telling what is their current status. settle is an internal method that the creator of promises doesn't get access to, but this is the one that updates the state, and resolve and reject are logically separated methods that practically do the same thing but give a way to the user to simply update the promise's state. 
+
+The momemnt a promise is created, it executes the executor right away. that is the second layer.
+
+Now the third layer, it is about scheduling chains of work, this is most likely a design decision that people at that time took. For this logic, external help is also taken, which is the js runtime itself, the event loop. But we will gradually build to it.
+
+So, the promise itself now contains one extra state, that is waiting, as in what are the things that are queued to be run right after the current promise. And therefore resolve, the "good done bro" updater of the state is a bit nuanced now, it is not just value passing anymore it has an extra check, if the resolve is called by the executor (practically the user) with another promise, then that thing practically has to go into the queue (logically, it might run right away if the current promise is already done), but practically the resolve function, that just got the new promise, would rely on the "then" for chaining. then is quite straightforward, it takes function that has two arguments that itself are methods only. The point being, the new promise that was just queued into this promise (btw this queue can be done directly as well, instead of just using the executor to return a new promise) and actually in-fact, looking at the current code, if resolve gets a value of promise itself, it literally using the then only, to queue this new promise, so a promise is being used to create a new promise in "then" anyways lol. And things are simple here, in then now.
+
+the resolve and reject of the promise are taken as onFullfilled or onRejected (practically their real use-case only), a new promise is created but using the event loop's microtask queue, and all that is doing is, once the current promise, on which then is chained is done, as in fulfilled, call either the resolve or reject (the microtask API itself calls the resolve and reject of it?) that is done in the else block, but if it is not fulfilled, put this run in the waiting.
+
+I am a little hazy on the microtask thing right now.
