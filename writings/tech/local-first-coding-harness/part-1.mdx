@@ -96,3 +96,9 @@ After wrestling for some time with thinking about how to make a system that foll
 Any coding harness that has an external computer where the agent really works on things, there are two systems that need to be in sync. The system where the "correct" version of the code exists, and the system where the agent can play with it. The first system, if we call it host, the second system can be called the workspace.
 
 host can be the laptop, or just a version control system with an approval gate. the workspace, where it exists is what all this is about, it can be on the cloud, it can be on the local computer whatever. But all in all there are three constraints that need to be satisfied for the system.
+
+An agent works inside a Linux VM on the user's code. Three things have to be true at once:
+
+1. It's the user's current code. That includes uncommitted work, not some older version.
+2. It's isolated. The agent can't touch the user's real files until the user approves its changes.
+3. It's fast and ready. A session starts in seconds, with dependencies already installed.
