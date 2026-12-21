@@ -5,3 +5,10 @@ draft: true
 ---
 
 ## How to Communicate with Devices
+
+This question is mainly about how the communication between the CPU(Hardware) and the device. There are practically two ways that are still currently in use in the modern days.
+
+### Explicit I/O instructions
+In this case, the ISA itself have specific instructions for moving data in and out of the device from the hardware. For example, in x85, we have `in` and `out` instructions for this use-case. The way they work is the caller who wants to send the data to the device will put the data in the register, and also specify the specific port which names the device, and calling the instructions will put data to/from the device.
+
+This is PIO, even though in case the data is bulk, usually larger than 1KB, the few instruction
