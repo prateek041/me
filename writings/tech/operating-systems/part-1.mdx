@@ -14,4 +14,12 @@ In this case, the ISA itself have specific instructions for moving data in and o
 This is PIO, even though in case the data is bulk, usually larger than 1KB, the few instructions the CPU runs are only for configuration, telling what data, how much and so on, needs to go to the device, and then the DMA controller on the device kicks in and does the thing.
 
 ### Memory Mapped IO
-In this case, the device registers are represented as memory locations and the normal `load`, `store` type instructions can put the data to/from the device. The
+In this case, the device registers are represented as memory locations and the normal `load`, `store` type instructions can put the data to/from the device. The 
+
+---
+
+## File System Implementation
+
+There are practically two aspects when it comes to the file systems:
+1. Data structures of the file system: exactly what structures are responsible for storing data on the disk? Different systems use different methods, some use arrays, objects and all the way to complex implementation of trees.
+2. What are the access methods: How does the file-systems maps CRUD type operations on-to those data structures and the whole security, efficiency etc. consideration related to it.
